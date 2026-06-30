@@ -1,41 +1,49 @@
 # Data
 
 This repository **ships no GIS data**. The code runs out of the box on
-synthetic data (`--smoke`); the real-landscape runs require GIS rasters that
-you supply under this directory.
+synthetic data (`--smoke`). Real-landscape runs and the NetLogo validation
+require data you place yourself.
 
-## Why no data is bundled
+## Core landscape — original SAGAscape data (public)
 
-The environment inherits its landscape from the original **SAGAscape** model
-(Boogers & Daems, 2022, *Journal of Computer Applications in Archaeology*,
-DOI [10.5334/jcaa.90](https://journal.caa-international.org/articles/10.5334/jcaa.90)).
-That landscape data is published with the original model — obtain it there.
-
-Confirmed archaeological site locations are sensitive and are not
-redistributed. The held-out survey additions used for evaluation in the paper
-are part of ongoing fieldwork and are available from the authors on reasonable
-request.
-
-## Expected layout (for real-landscape runs)
-
-The GIS loader (`env/data.py`, `env/lamap.py`) expects, relative to the repo
-root (or a `--data_dir`):
+The environment's dynamics (fertility, forest regeneration, clay, walking
+cost) are read from the original **SAGAscape** landscape, published with the
+model by Boogers & Daems (2022, *Journal of Computer Applications in
+Archaeology*, DOI
+[10.5334/jcaa.90](https://journal.caa-international.org/articles/10.5334/jcaa.90)).
+Obtain that data from the original SAGAscape distribution and place it at the
+repo root under `Sagascape/data/`:
 
 ```
-data/
-  sagalassos/
-    features/                     # terrain covariates, 100 m/px GeoTIFFs
-      dem.tif  slope.tif  aspect.tif  curvature.tif  water.tif
-      <period>_distance_map.tif   # e.g. Achaemenid_Hellenistic_distance_map.tif
-    lamap_env/                    # LAMAP suitability surfaces (optional; Mobile/ablation)
-      *period=<period>_*_lamap.tif
-    labels_env/                   # binary site rasters for held-out F1 (not redistributed)
-      <period>_labels_env.tif
-  sagascape-sites-EPSG32636.shp   # community/home locations (not redistributed)
+Sagascape/data/
+  Altitude.asc
+  Fertility_K.asc
+  ForestMax.asc  ForestA.asc  ForestB.asc
+  Clay content_kg_per_ha.asc
+  Tobler_EPSG32636.asc
+  lakesAndRiversRasterized.asc
+  sagascape-sites-EPSG32636.{shp,shx,dbf,prj,cpg}   # 32 community locations
 ```
 
-`<period>` keys used in the paper: `iron_age_archaic` (training) and
+With this in place, real-landscape training (`run_stationary.py` /
+`run_mobile.py` without `--smoke`) and the NetLogo validation
+(`validation/netlogo_validation.py`, `tests/test_netlogo_validation.py`) run.
+
+## Optional derived rasters (not redistributed)
+
+Per-period observation features and LAMAP suitability surfaces are read from
+`data/sagalassos/` when present. They are an optional observation augmentation
+(not used by the released training or validation paths) plus, for the held-out
+evaluation in the paper, confirmed site rasters. These derive from ongoing
+survey work and confirmed site locations and are **not redistributed**; they
+are available from the authors on reasonable request. Expected layout:
+
+```
+data/sagalassos/
+  features/      # dem.tif, slope.tif, aspect.tif, curvature.tif, water.tif, *_distance_map.tif
+  lamap_env/     # LAMAP suitability surfaces (Mobile / LAMAP-control)
+  labels_env/    # binary site rasters for held-out F1 (not redistributed)
+```
+
+Period keys used in the paper: `iron_age_archaic` (training) and
 `achaemenid_hellenistic` (held-out target).
-
-Without `features/` and the site shapefile, the synthetic `--smoke` path still
-runs the full training loop for development and testing.

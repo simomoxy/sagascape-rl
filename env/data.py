@@ -559,9 +559,14 @@ def build_params_from_gis(
     regen_time_arr = jnp.full(H * W, regeneration_time, dtype=jnp.float32)
     regen_res_arr  = jnp.full(H * W, regeneration_reserve, dtype=jnp.float32)
 
-    print("Loading features...")
-    features, band_names = load_features(period, use_historic_data=use_historic_data, data_root=root)
-    print(f"  {len(band_names)} bands: {band_names}")
+    # Observation features are an optional augmentation and are not consumed by
+    # the released training or validation paths; skip them if the derived
+    # rasters are absent (e.g. running on the original SAGAscape data alone).
+    features, band_names = None, []
+    if (root / "data" / "sagalassos" / "features").exists():
+        print("Loading features...")
+        features, band_names = load_features(period, use_historic_data=use_historic_data, data_root=root)
+        print(f"  {len(band_names)} bands: {band_names}")
 
     print("Done.")
     params = SAGAParams(

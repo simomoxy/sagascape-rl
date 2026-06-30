@@ -52,8 +52,8 @@ python run_mobile.py --smoke
 
 ## Running on the real landscape
 
-The repository ships no GIS data. Obtain the landscape from the original
-SAGAscape model and place it under `data/` as described in
+The repository ships no GIS data. Obtain the original SAGAscape landscape and
+place it under `Sagascape/data/` as described in
 [`data/README.md`](data/README.md), then:
 
 ```bash
@@ -85,7 +85,8 @@ policies/    MAPPO trainer (ppo.py), rule-based and random baselines
 run_stationary.py   stationary training entry point
 run_mobile.py       mobile (spatial) training entry point
 eval/        scripts that turn training logs into the paper's figures and tables
-tests/       smoke and shape/behaviour tests
+validation/  tick-1 aggregate comparison against the original NetLogo SAGAscape
+tests/       smoke tests, and a NetLogo-validation test (skipped without data)
 data/        documented stub; no data is bundled
 ```
 
@@ -94,6 +95,34 @@ data/        documented stub; no data is bundled
 ```bash
 python -m pytest tests/
 ```
+
+The smoke tests run on synthetic data. The NetLogo-validation test is skipped
+automatically unless the SAGAscape data is present under `Sagascape/data/`.
+
+## Validation against NetLogo
+
+The JAX environment is a re-implementation of the original NetLogo SAGAscape
+model, so we check that it reproduces NetLogo's behaviour. `validation/` runs
+the deterministic tick-1 aggregate-stock comparison from the paper (security
+factor 1.5, bad harvests off, community populations scaled so the active total
+population matches NetLogo's 12,492 inhabitants — the agents are the
+communities, population is summed across them):
+
+```bash
+python validation/netlogo_validation.py    # requires Sagascape/data/
+```
+
+| Metric | JAX | NetLogo | Rel. error |
+|---|---:|---:|---:|
+| population | 12492.00 | 12492.00 | 0.0% |
+| clay (t) | 127.54 | 127.54 | 0.0% |
+| wood (m³) | −9615.24 | −9599.00 | 0.2% |
+| food (t) | 2578.97 | 3435.00 | 24.9% |
+
+Population, clay, and wood agree to within measurement precision. Food diverges
+because the two implementations draw independent per-community population
+samples, so per-community workday budgets and patch-selection sequences differ;
+this is expected and discussed in the paper supplement.
 
 ## Citing
 
