@@ -1,0 +1,15 @@
+# Core: environment + multi-agent PPO training
+jax==0.9.2
+jaxlib==0.9.2
+flax==0.12.6
+optax==0.2.8
+distrax==0.1.7
+numpy==2.4.3
+rasterio==1.5.0
+jaxscape==0.0.7
+
+# Evaluation and figures (eval/)
+matplotlib==3.10.8
+pandas==3.0.1
+scipy==1.17.1
+geopandas==1.1.3
