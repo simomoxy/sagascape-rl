@@ -6,7 +6,7 @@ that sweeps a resource-preference simplex to trace a behavioural Pareto front.
 
 This is the code accompanying the work-in-progress paper *Multi-Objective
 Inverse Preference Inference for Archaeological Equifinality: A Forward Pareto
-Sweep on a Settlement Agent-Based Model* (MODeM workshop, ECAI 2026).
+Sweep on a Settlement Agent-Based Model* (MODeM workshop, IJCAI-ECAI 2026).
 
 ## What this is
 
@@ -136,7 +136,7 @@ SAGAscape model:
                Agent-Based Model},
   author    = {Jaxy, Simon and Vincke, Luca and Silue, Bram and
                Daems, Dries and Vandam, Ralf and Libin, Pieter},
-  booktitle = {Multi-Objective Decision Making Workshop (MODeM) at ECAI},
+  booktitle = {Multi-Objective Decision Making Workshop (MODeM) at IJCAI-ECAI},
   year      = {2026},
 }
 
