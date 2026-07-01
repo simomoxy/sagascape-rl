@@ -11,11 +11,13 @@ cost) are read from the original **SAGAscape** landscape, published with the
 model by Boogers & Daems (2022, *Journal of Computer Applications in
 Archaeology*, DOI
 [10.5334/jcaa.90](https://journal.caa-international.org/articles/10.5334/jcaa.90)).
-Obtain that data from the original SAGAscape distribution and place it at the
-repo root under `Sagascape/data/`:
+Obtain that data from the original SAGAscape distribution and place it in a
+`Sagascape/data/` subdirectory at the repository root (i.e.
+`sagascape-rl/Sagascape/data/`, a `Sagascape/` folder alongside `env/` and
+`data/`, distinct from this `data/sagalassos/` tree):
 
 ```
-Sagascape/data/
+sagascape-rl/Sagascape/data/
   Altitude.asc
   Fertility_K.asc
   ForestMax.asc  ForestA.asc  ForestB.asc
